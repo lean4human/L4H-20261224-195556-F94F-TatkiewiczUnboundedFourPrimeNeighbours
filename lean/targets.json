@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-195556-F94F-TatkiewiczUnboundedFourPrimeNeighbours",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "93cdfcd125624f41b868c105c531065b7a2f56110cbb00d24693a7b9baaa012b",
+      "source": {
+        "revision": "9d7ff659fb7443487e314865aa460033f55a830c",
+        "path": "README.md",
+        "sha256": "3522b9658f56caa393a1e3b53810568507e8827d192a29d6b9b80c8045427a4f",
+        "authors": [
+          "Witold Tatkiewicz"
+        ],
+        "locator": "OEIS A326406, revision 34, lines 5 to 9, 11, 17 to 27 and 53, labeling, prime count and unbounded indices",
+        "prior_credit": "Witold Tatkiewicz posed both conjectures in October 2019. Open Math Agents credits Sudharsan Rajendiran with the joint statement, Abomination81 with the split and lania980 with the upper bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nAt $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$. Are the indices $n$ with $a(n)=4$ unbounded? Equivalently, for every nonnegative integer $N$, is there a nonprime label $n>N$ with exactly four prime neighbours?",
+          "title": "Do arbitrarily large nonprime labels have exactly four prime neighbours on Tatkiewicz’s grid?",
+          "value": "The value four is a proved upper bound. The remaining question asks whether that maximum occurs infinitely often."
+        },
+        "zh": {
+          "statement": "行号从上往下，列号从左往右，都从 $0$ 开始。对格子 $(r,c)$，令 $d=r+c$，在格中填入\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\n这样，左上角填 $1$，以后沿着反对角线依次填数，每换一条线就反转方向。\n\n若原编号 $n$ 是素数，令 $a(n)=-1$。对其余编号，包括 $1$，令 $a(n)$ 为相邻格中原编号是素数的格数。两个不同的格子只要行号之差和列号之差的绝对值都不超过一就算相邻。斜角也算，只计网格内的邻格。\n\n编号 $8$ 周围的素数为 $2,5,7,13$，所以 $a(8)=4$。满足 $a(n)=4$ 的下标 $n$ 是否无界？换句话说，对每个非负整数 $N$，是否都能找到一个非素数编号 $n>N$，使它恰好有四个素数邻格？",
+          "title": "Tatkiewicz 网格上是否有任意大的非素数编号恰好与四个素数相邻？",
+          "value": "已有结果表明四是上界。这个问题问的是数列能否无穷多次取到最大值四。"
+        }
+      }
+    }
+  }
 }
