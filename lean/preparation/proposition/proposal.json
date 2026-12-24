@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "triangular maze",
+      "id": "diagonal",
+      "lean_fragment": "let d := r + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "starting with 1 in the top left corner",
+      "id": "label",
+      "lean_fragment": "d * (d + 1) / 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1  2  6  7 15 16",
+      "id": "direction",
+      "lean_fragment": "if d % 2 = 0 then c else r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "adjacent grid cells",
+      "id": "upper",
+      "lean_fragment": "(Finset.range (r + 2)).product (Finset.range (c + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "adjacent grid cells",
+      "id": "lower",
+      "lean_fragment": "r ≤ p.1 + 1 ∧ c ≤ p.2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "around it",
+      "id": "distinct",
+      "lean_fragment": "p ≠ (r, c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of primes",
+      "id": "primes",
+      "lean_fragment": "(mazeLabel p.1 p.2).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace each prime with -1",
+      "id": "prime",
+      "lean_fragment": "if (mazeLabel r c).Prime then -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each nonprime with the number of primes",
+      "id": "count",
+      "lean_fragment": "else ((mazeMines r c).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is unbounded",
+      "id": "unbounded",
+      "lean_fragment": "∀ N : ℕ, ∃ r c : ℕ, N < mazeLabel r c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 4",
+      "id": "fours",
+      "lean_fragment": "mazeValue r c = 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d7ff659fb7443487e314865aa460033f55a830c",
+  "reading": {
+    "en": {
+      "contribution": "The value four is a proved upper bound. The remaining question asks whether that maximum occurs infinitely often.",
+      "credit": "Witold Tatkiewicz posed both conjectures in October 2019. Open Math Agents credits Sudharsan Rajendiran with the joint statement, Abomination81 with the split and lania980 with the upper bound.",
+      "motivation": "The labels eight and nine each have four prime neighbours. Can such a nonprime centre still occur beyond any prescribed label?",
+      "statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nAt $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$. Are the indices $n$ with $a(n)=4$ unbounded? Equivalently, for every nonnegative integer $N$, is there a nonprime label $n>N$ with exactly four prime neighbours?",
+      "title": "Do arbitrarily large nonprime labels have exactly four prime neighbours on Tatkiewicz’s grid?"
+    },
+    "zh": {
+      "contribution": "已有结果表明四是上界。这个问题问的是数列能否无穷多次取到最大值四。",
+      "credit": "Witold Tatkiewicz 于 2019 年 10 月提出两条猜想。Open Math Agents 将合并陈述署名给 Sudharsan Rajendiran，将拆分署名给 Abomination81，将上界的证明署名给 lania980。",
+      "motivation": "编号八和九都恰好与四个素数相邻。把编号的下限任意提高，还能找到这样的非素数格吗？",
+      "statement": "行号从上往下，列号从左往右，都从 $0$ 开始。对格子 $(r,c)$，令 $d=r+c$，在格中填入\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\n这样，左上角填 $1$，以后沿着反对角线依次填数，每换一条线就反转方向。\n\n若原编号 $n$ 是素数，令 $a(n)=-1$。对其余编号，包括 $1$，令 $a(n)$ 为相邻格中原编号是素数的格数。两个不同的格子只要行号之差和列号之差的绝对值都不超过一就算相邻。斜角也算，只计网格内的邻格。\n\n编号 $8$ 周围的素数为 $2,5,7,13$，所以 $a(8)=4$。满足 $a(n)=4$ 的下标 $n$ 是否无界？换句话说，对每个非负整数 $N$，是否都能找到一个非素数编号 $n>N$，使它恰好有四个素数邻格？",
+      "title": "Tatkiewicz 网格上是否有任意大的非素数编号恰好与四个素数相邻？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-195556-F94F-TatkiewiczUnboundedFourPrimeNeighbours",
+  "review_scope": {
+    "boundary_cases": "The threshold ranges over all nonnegative integers. It bounds the original label strictly from below. The value four precludes a prime centre. Each successive antidiagonal occupies the next block of consecutive positive labels exactly once.",
+    "correspondence": {
+      "conclusion": "For every threshold there is a cell with larger label and value exactly four.",
+      "correspondence": "Coordinates are zero based. Increasing the column on even antidiagonals and the row on odd ones gives the printed labels. The largest coordinate in each finite range is one beyond the centre. The lower inequalities clip each range to immediate neighbours and exclude negative coordinates. The filter omits the centre and tests primality before replacement. A prime centre has value negative one. All other values are cardinalities. The threshold ranges over all nonnegative integers. It bounds the original label strictly from below. The value four precludes a prime centre. Each successive antidiagonal occupies the next block of consecutive positive labels exactly once.",
+      "definitions": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+      "hypotheses": "An arbitrary nonnegative threshold for the label.",
+      "reviewer": "site-review-9Q3-k2fo6R_Y349RcVBufEb4Q97teQASQTOfYg6llZk",
+      "scope": "The threshold ranges over all nonnegative integers. It bounds the original label strictly from below. The value four precludes a prime centre. Each successive antidiagonal occupies the next block of consecutive positive labels exactly once.",
+      "source_statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nAt $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$. Are the indices $n$ with $a(n)=4$ unbounded? Equivalently, for every nonnegative integer $N$, is there a nonprime label $n>N$ with exactly four prime neighbours?"
+    },
+    "dependencies": "Natural number arithmetic, primality, finite sets, integer values and finite lists.",
+    "domains": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+    "nonvacuity": "The corner has label one. Its prime neighbours are two, three and five. Label eight already has four prime neighbours.",
+    "preparer": "site-publication-9d7ff659fb7443487e314865aa460033f55a830c",
+    "reviewer": "site-review-9Q3-k2fo6R_Y349RcVBufEb4Q97teQASQTOfYg6llZk",
+    "source_sha256": "3522b9658f56caa393a1e3b53810568507e8827d192a29d6b9b80c8045427a4f",
+    "target_digest": "93cdfcd125624f41b868c105c531065b7a2f56110cbb00d24693a7b9baaa012b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Tatkiewicz"
+    ],
+    "locator": "OEIS A326406, revision 34, lines 5 to 9, 11, 17 to 27 and 53, labeling, prime count and unbounded indices",
+    "path": "README.md",
+    "prior_credit": "Witold Tatkiewicz posed both conjectures in October 2019. Open Math Agents credits Sudharsan Rajendiran with the joint statement, Abomination81 with the split and lania980 with the upper bound.",
+    "revision": "9d7ff659fb7443487e314865aa460033f55a830c",
+    "sha256": "3522b9658f56caa393a1e3b53810568507e8827d192a29d6b9b80c8045427a4f"
+  },
+  "source_digest": "3522b9658f56caa393a1e3b53810568507e8827d192a29d6b9b80c8045427a4f",
+  "sources": {
+    "README.md": {
+      "sha256": "3522b9658f56caa393a1e3b53810568507e8827d192a29d6b9b80c8045427a4f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Prod\n\ndef mazeLabel (r c : ℕ) : ℕ :=\n  let d := r + c\n  d * (d + 1) / 2 + 1 + (if d % 2 = 0 then c else r)\n\ndef mazeMines (r c : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.range (r + 2)).product (Finset.range (c + 2))).filter fun p =>\n    r ≤ p.1 + 1 ∧ c ≤ p.2 + 1 ∧ p ≠ (r, c) ∧ (mazeLabel p.1 p.2).Prime\n\ndef mazeValue (r c : ℕ) : ℤ :=\n  if (mazeLabel r c).Prime then -1 else ((mazeMines r c).card : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ r c : ℕ, N < mazeLabel r c ∧ mazeValue r c = 4\n",
+    "state": "preparing",
+    "target_digest": "93cdfcd125624f41b868c105c531065b7a2f56110cbb00d24693a7b9baaa012b"
+  },
+  "target_id": "proposition"
+}
